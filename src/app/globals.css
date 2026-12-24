@@ -1,0 +1,443 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fff4ea;
+  --card: #fffaf4;
+  --sage: #d8f3e4;
+  --ink: #1b2a32;
+  --muted: #3e5560;
+  --teal: #1c6b64;
+  --clay: #c4513a;
+  --ok: #1f7a45;
+  --warn: #8a4e12;
+  --help: #8e3333;
+  --line: #f0d7c4;
+  --peach: #ffd7bf;
+  --amber: #ffe0a8;
+  --sky: #cfeaf8;
+  --lavender: #e4d8f8;
+  --green: #c8efb8;
+  --font-sans: var(--font-dm), "DM Sans", "Nunito Sans", sans-serif;
+  --font-serif: var(--font-nunito), Nunito, "Trebuchet MS", sans-serif;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-sage: var(--sage);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-teal: var(--teal);
+  --color-clay: var(--clay);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-help: var(--help);
+  --color-line: var(--line);
+  --color-peach: var(--peach);
+  --color-amber: var(--amber);
+  --color-sky: var(--sky);
+  --color-lavender: var(--lavender);
+  --color-green: var(--green);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #ffe0c8 0%, #fff4ea 32%, #e5f6fb 72%, #e7f6ea 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3, .serif, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+p {
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.app-card {
+  border-radius: 1.6rem;
+  background: linear-gradient(180deg, #fff8f2 0%, #ffe8d4 100%);
+  box-shadow: 0 12px 28px rgba(196, 98, 58, 0.12);
+}
+
+.app-press {
+  transition: transform 120ms ease;
+}
+
+.app-press:active {
+  transform: scale(0.98);
+}
+
+.screen-in {
+  animation: screen-in 320ms ease;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e7efea 25%, #fffcf8 50%, #e7efea 75%);
+  background-size: 200% 100%;
+  animation: skeleton 1.2s ease infinite;
+  border-radius: 999px;
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes skeleton {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.spark { animation: spark 700ms ease both; }
+
+@keyframes spark {
+  from { opacity: 0; transform: translateY(8px) scale(0.6); }
+  to { opacity: 1; transform: translateY(-18px) scale(1); }
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.casino-felt {
+  background:
+    radial-gradient(ellipse at 50% -10%, #1f6a48 0%, #0d3d2c 46%, #071910 100%);
+  color: #fff6e8;
+}
+
+.marquee {
+  position: relative;
+  border-radius: 1.25rem;
+  background: #140806;
+  box-shadow: 0 0 28px rgba(255, 196, 70, 0.38), inset 0 0 18px rgba(255, 186, 60, 0.16);
+}
+
+.marquee h1 {
+  color: #fff4c4;
+  font-size: 2rem;
+  text-shadow: 0 0 12px rgba(255, 214, 90, 0.85), 0 2px 0 #6a4a10;
+}
+
+.bulb {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 999px;
+  background: #fff1b0;
+  box-shadow: 0 0 6px #ffd35a;
+}
+
+.bulb:nth-child(odd) { animation: bulb-glow 1.7s ease-in-out infinite; }
+.bulb:nth-child(even) { animation: bulb-glow 1.7s ease-in-out infinite reverse; }
+
+@keyframes bulb-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.38; }
+}
+
+.deal-in {
+  background: linear-gradient(180deg, #fff1b8 0%, #e2b340 48%, #a67c1a 100%);
+  color: #1a1204;
+  box-shadow: 0 0 22px rgba(255, 208, 70, 0.55), inset 0 1px 0 #fff8dc;
+}
+
+body.casino-door,
+body.casino-door .app-shell {
+  background: #071910 !important;
+  color: #fff6e8;
+}
+
+body.casino-door .app-shell {
+  isolation: isolate;
+}
+
+body.casino-door .app-header {
+  display: none;
+}
+
+body.casino-door main {
+  padding: 0 !important;
+}
+
+.dollar-sign {
+  position: absolute;
+  z-index: 0;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.dollar-sides {
+  display: none;
+}
+
+.dollar-sides .dollar-sign {
+  position: fixed;
+}
+
+@media (min-width: 1000px) {
+  .dollar-bands {
+    display: none;
+  }
+
+  .dollar-sides {
+    display: block;
+  }
+
+  .casino-felt {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+}
+
+.door-frame {
+  position: relative;
+  z-index: 1;
+  border: 2px solid #e7c56a;
+  border-radius: 2rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(31, 106, 72, 0.55) 0%, rgba(7, 25, 16, 0) 62%),
+    #0c2a1e;
+  box-shadow: inset 0 0 0 7px rgba(7, 25, 16, 0.55);
+}
+
+.door-help a {
+  color: #fff6e4;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.help-bar {
+  display: flex;
+  width: 100%;
+  max-width: 28rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-inline: auto;
+  border: 1px solid #e4ddd4;
+  border-radius: 1rem;
+  background: #fffaf4;
+  padding: 8px 12px;
+  text-align: center;
+  color: #1b2a32;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.help-bar span,
+.help-bar a {
+  white-space: nowrap;
+}
+
+.help-bar a {
+  color: #8e3333;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.door-watermark {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 0;
+  width: min(16rem, 72%);
+  aspect-ratio: 1;
+  border: 14px solid #d62828;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: 0 0 28px rgba(214, 40, 40, 0.9);
+  opacity: 0.42;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.door-watermark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 118%;
+  height: 14px;
+  border-radius: 999px;
+  background: #d62828;
+  box-shadow: 0 0 14px rgba(214, 40, 40, 0.8);
+  transform: translate(-50%, -50%) rotate(42deg);
+}
+
+.door-frame > :not(.door-watermark) {
+  position: relative;
+  z-index: 1;
+}
+
+.warm-frame {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #c9a15b;
+  border-radius: 2rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, #8c4a32 0%, #4a241c 55%, #2a1612 100%);
+  color: #fff6ee;
+  padding: 6.25rem 1rem 1.5rem;
+  box-shadow: inset 0 0 0 6px rgba(42, 22, 18, 0.45);
+}
+
+.auth-frame {
+  padding-top: 1.25rem;
+}
+
+.warm-card {
+  border-radius: 1.25rem;
+  background: rgba(255, 246, 238, 0.94);
+  color: #2a1814;
+  padding: 1rem;
+}
+
+.warm-card h2 {
+  color: #6b2e22;
+}
+
+.warm-card p {
+  margin-top: 0.5rem;
+  color: #3e2a24;
+}
+
+.warm-next {
+  min-height: 3rem;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3d48a 0%, #c4843a 100%);
+  color: #2a1814;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.gamble-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  display: grid;
+  width: 4.75rem;
+  height: 4.75rem;
+  place-items: center;
+  border: 4px solid #d62828;
+  border-radius: 999px;
+  color: #d62828;
+  font-family: var(--font-serif);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.gamble-badge span {
+  position: relative;
+  z-index: 1;
+}
+
+.gamble-badge::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 120%;
+  height: 4px;
+  border-radius: 999px;
+  background: #d62828;
+  transform: translate(-50%, -50%) rotate(42deg);
+}
+
+.door-login {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e7c56a;
+  border-radius: 999px;
+  background: #10261c;
+  padding: 0 0.85rem;
+  color: #f3d78a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.door-bubble {
+  display: flex;
+  width: 7rem;
+  min-height: 7.25rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  color: #fff6e4;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  text-decoration: none;
+}
+
+.door-bubble-icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 2px solid #e7c56a;
+  border-radius: 999px;
+  background: #143226;
+  color: #f4d36a;
+}
+
+@media (min-width: 800px) {
+  body.casino-door .app-shell > .mx-auto {
+    max-width: 42rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
